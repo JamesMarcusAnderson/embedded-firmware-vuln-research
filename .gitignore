@@ -1,0 +1,6 @@
+build/
+crashes/
+crash-*
+leak-*
+*.o
+__pycache__/
