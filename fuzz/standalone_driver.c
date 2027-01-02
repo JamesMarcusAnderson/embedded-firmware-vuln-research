@@ -1,16 +1,16 @@
-/* standalone_driver.c - Minimal file-feeding driver for fuzz_target.c
- * for environments without libFuzzer's runtime (e.g. a clang install
- * without compiler-rt's libclang_rt.fuzzer). It calls the exact same
- * LLVMFuzzerTestOneInput() entry point, once per file argument, or
- * for every regular file in a directory argument.
- *
- * Build (vulnerable parser, gcc + ASan):
- *   gcc -g -O1 -fsanitize=address,undefined -Iinclude \
- *       fuzz/standalone_driver.c fuzz/fuzz_target.c \
- *       src/parser_vuln.c -o build/fuzz_standalone_vuln
- * Run:
- *   ./build/fuzz_standalone_vuln fuzz/corpus poc/crash_min.bin
- */
+ 
+
+
+
+
+
+
+
+
+
+
+
+
 #include <dirent.h>
 #include <stdint.h>
 #include <stdio.h>

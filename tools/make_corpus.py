@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+
 """Generate the seed corpus and the minimized crashing input.
 
 Writes:
@@ -44,7 +44,7 @@ def main() -> None:
           frame(0x02, bytes(range(16))))
     write("fuzz/corpus/seed3_diag.bin",
           frame(0x03, bytes([0xAA] * 64)))
-    # Minimized trigger: header + 128 payload bytes + dummy checksum.
+
     poc = (b"TLM1" + bytes([1, 0x01]) + struct.pack("<H", 128)
            + b"A" * 128 + b"\x00\x00")
     write("poc/crash_min.bin", poc)

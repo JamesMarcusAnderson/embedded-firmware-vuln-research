@@ -1,10 +1,10 @@
-/* main.c - Standalone driver: read one frame from a file (or stdin
- * with "-"), parse it, print the result. Used by the mutational
- * fuzzer (tools/mutational_fuzzer.py) and for manual reproduction.
- * Exit codes: 0 = parsed OK, 1 = parse error (clean rejection),
- * 2 = usage / I/O error. A memory error under ASan aborts with
- * ASan's own exit code, which is how the fuzzer detects crashes.
- */
+ 
+
+
+
+
+
+
 #include "telemetry.h"
 
 #include <stdio.h>

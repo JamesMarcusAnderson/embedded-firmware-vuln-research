@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+
 """Simple mutational fuzzer for the telemetry frame parser.
 
 Loads seed frames from a corpus directory, applies random mutations
@@ -24,20 +24,20 @@ import tempfile
 def mutate(data: bytearray, rng: random.Random) -> bytearray:
     data = bytearray(data)
     choice = rng.randrange(4)
-    if choice == 0 and data:  # random byte flips
+    if choice == 0 and data:
         for _ in range(rng.randrange(1, 8)):
             data[rng.randrange(len(data))] = rng.randrange(256)
-    elif choice == 1 and len(data) >= 8:  # inflate the length field
+    elif choice == 1 and len(data) >= 8:
         declared = rng.choice([65, 128, 256, 512, 1024])
         data[6] = declared & 0xFF
         data[7] = (declared >> 8) & 0xFF
-        # Actually supply the claimed bytes so the parser proceeds
-        # past its "frame too short" check to the copy.
+
+
         body = bytes(rng.randrange(256) for _ in range(declared))
         data = bytearray(data[:8]) + bytearray(body) + bytearray(b"\x00\x00")
-    elif choice == 2 and len(data) > 1:  # truncate
+    elif choice == 2 and len(data) > 1:
         data = data[: rng.randrange(1, len(data))]
-    else:  # extend with a repeated byte
+    else:
         data.extend(bytes([rng.randrange(256)]) * rng.randrange(1, 512))
     return data
 
