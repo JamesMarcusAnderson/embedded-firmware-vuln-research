@@ -1,4 +1,4 @@
-
+#!/usr/bin/env python3
 """Generate the seed corpus and the minimized crashing input.
 
 Writes:

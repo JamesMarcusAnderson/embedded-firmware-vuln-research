@@ -1,4 +1,4 @@
-
+#!/usr/bin/env python3
 """Simple mutational fuzzer for the telemetry frame parser.
 
 Loads seed frames from a corpus directory, applies random mutations
